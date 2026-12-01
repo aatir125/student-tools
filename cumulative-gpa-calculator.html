@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cumulative GPA Calculator — Combine Semesters (Free)</title>
+<meta name="description" content="Free cumulative GPA calculator. Combine your current GPA and earned credits with a new semester's GPA and credits to find your new overall GPA.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Student Tools</a>
+  <span>Free tools for US students — no sign-up needed</span>
+</header>
+<main>
+  <p class="back"><a href="index.html">← All tools</a></p>
+  <h1>Cumulative GPA Calculator</h1>
+  <p class="lead">Your cumulative GPA is your average across <em>everything</em> so far. Add a new semester to see how it moves.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">Your GPA so far</h2>
+    <label for="currentGPA">Current cumulative GPA</label>
+    <input type="number" id="currentGPA" min="0" max="4" step="0.01" value="3.20" inputmode="decimal">
+    <label for="currentCredits">Total credits earned so far</label>
+    <input type="number" id="currentCredits" min="0" step="0.5" value="60" inputmode="decimal">
+    <p class="hint">Check your transcript or student portal for these two numbers.</p>
+
+    <h2>New term</h2>
+    <label for="newGPA">New term GPA</label>
+    <input type="number" id="newGPA" min="0" max="4" step="0.01" value="3.80" inputmode="decimal">
+    <p class="hint">Work out one term's GPA first with the <a href="gpa-calculator.html">GPA calculator</a>, or estimate it.</p>
+    <label for="newCredits">Credits in the new term</label>
+    <input type="number" id="newCredits" min="0" step="0.5" value="15" inputmode="decimal">
+    <button onclick="calcCumulative()">Calculate cumulative GPA</button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="big"><span id="cumOut">0.00</span> <small>new cumulative GPA</small></div>
+    <div id="cumDetail"></div>
+  </div>
+
+  <h2>How it works</h2>
+  <p>A cumulative GPA is a <strong>credit-weighted average</strong> of every term. You cannot just average the two GPAs — a 15-credit semester counts less than the 60 credits you already have.</p>
+  <div class="formula">New cumulative GPA = (current GPA × current credits + new GPA × new credits) ÷ (current credits + new credits)</div>
+  <p>Each term's GPA is multiplied by its credits to get grade points, the points are added together, and the total is divided by all credits combined.</p>
+
+  <h2>Worked example</h2>
+  <p>Current GPA <strong>3.20</strong> over <strong>60 credits</strong>, and a new term of <strong>3.80</strong> over <strong>15 credits</strong>.</p>
+  <p>(3.20 × 60) + (3.80 × 15) = 192 + 57 = 249 grade points. Total credits = 60 + 15 = 75. New cumulative GPA = 249 ÷ 75 = <strong>3.32</strong>.</p>
+  <p>Notice the new GPA only moved the total from 3.20 to 3.32, even though the term itself was 3.80 — because 60 old credits outweigh 15 new ones. The more credits you already have, the harder it is to move your cumulative GPA.</p>
+
+  <h2>Frequently asked questions</h2>
+  <p><strong>Why can't I just average my two GPAs?</strong><br>Because terms have different credit loads. Averaging 3.20 and 3.80 gives 3.50, which is wrong — the 60-credit history carries four times the weight of the 15-credit term. The correct answer is 3.32.</p>
+  <p><strong>What if I don't know my total credits?</strong><br>Your transcript or student portal lists "credits earned" or "cumulative credits". A typical full-time US college semester is 12–18 credits; a full year is about 30.</p>
+  <p><strong>How much can one semester raise my GPA?</strong><br>It depends on how many credits you already have. With 60 credits behind you, a perfect 4.0 over 15 credits raises a 3.20 to 3.36. With only 15 credits behind you, the same term raises it to 3.60. Early semesters move the needle most.</p>
+  <p><strong>Do transfer credits count?</strong><br>It depends on your school. Many schools accept transfer credits toward your degree but do not count them in your GPA. Check your school's policy before including them here.</p>
+  <p><strong>What about pass/fail classes?</strong><br>Pass/fail (or credit/no-credit) courses usually do not affect your GPA at all — leave their credits out of both boxes.</p>
+  <div class="note">For education only. Grading scales vary by school — always check your school's handbook for its exact scale.</div>
+</main>
+<footer><p><a href="index.html">Student Tools</a> — no sign-up, nothing you type is sent anywhere.</p></footer>
+<script src="tools.js"></script>
+<script>
+function calcCumulative() {
+  var cg = parseFloat(document.getElementById('currentGPA').value);
+  var cc = parseFloat(document.getElementById('currentCredits').value);
+  var ng = parseFloat(document.getElementById('newGPA').value);
+  var nc = parseFloat(document.getElementById('newCredits').value);
+  var res = StudentTools.cumulativeGPA(cg, cc, ng, nc);
+  var box = document.getElementById('result');
+  box.classList.add('show');
+  if (res === null) {
+    document.getElementById('cumOut').textContent = '—';
+    document.getElementById('cumDetail').textContent = 'Enter valid GPAs (0–4) and credits. Total credits must be above 0.';
+    return;
+  }
+  document.getElementById('cumOut').textContent = res.toFixed(2);
+  var change = res - cg;
+  var dir = change > 0.005 ? 'up from ' + cg.toFixed(2) : (change < -0.005 ? 'down from ' + cg.toFixed(2) : 'unchanged from ' + cg.toFixed(2));
+  document.getElementById('cumDetail').textContent =
+    (cg * cc + ng * nc).toFixed(1) + ' total grade points ÷ ' + (cc + nc) + ' total credits — ' + dir + '.';
+}
+calcCumulative();
+</script>
+</body>
+</html>

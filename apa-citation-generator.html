@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APA Citation Generator — APA 7th Edition (Free)</title>
+<meta name="description" content="Free APA citation generator (7th edition). Build correctly formatted APA references for books, websites, and journal articles from your own typed details. No sign-up, no lookup.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Student Tools</a>
+  <span>Free tools for US students — no sign-up needed</span>
+</header>
+<main>
+  <p class="back"><a href="index.html">← All tools</a></p>
+  <h1>APA Citation Generator</h1>
+  <p class="lead">Build an APA 7th edition reference from details you type in. Pick a source type, fill in the fields, and copy the result into your reference list.</p>
+
+  <div class="card">
+    <label for="sourceType">Source type</label>
+    <select id="sourceType" onchange="showFields()">
+      <option value="book">Book</option>
+      <option value="website">Website / web page</option>
+      <option value="journal">Journal article</option>
+    </select>
+
+    <label for="author">Author (first author)</label>
+    <input type="text" id="author" placeholder="e.g. Smith, John A. or John A. Smith" value="John Smith">
+    <label for="author2">Second author (optional)</label>
+    <input type="text" id="author2" placeholder="e.g. Jane Doe">
+    <label for="year">Year published</label>
+    <input type="text" id="year" placeholder="e.g. 2023" value="2023" inputmode="numeric">
+    <label for="title">Title</label>
+    <input type="text" id="title" placeholder="Title of the book, article, or page" value="The art of learning">
+
+    <div class="field-group show" id="fields-book">
+      <label for="publisher">Publisher</label>
+      <input type="text" id="publisher" placeholder="e.g. Penguin Books" value="Penguin Books">
+    </div>
+
+    <div class="field-group" id="fields-website">
+      <label for="date">Date published</label>
+      <input type="date" id="date" value="2024-03-05">
+      <label for="site">Website name</label>
+      <input type="text" id="site" placeholder="e.g. Study Hub" value="Study Hub">
+      <label for="url">URL</label>
+      <input type="url" id="url" placeholder="https://example.com/page" value="https://example.com/study-tips">
+    </div>
+
+    <div class="field-group" id="fields-journal">
+      <label for="journal">Journal title</label>
+      <input type="text" id="journal" placeholder="e.g. Journal of Education" value="Journal of Education">
+      <label for="volume">Volume</label>
+      <input type="text" id="volume" placeholder="e.g. 45" value="45" inputmode="numeric">
+      <label for="issue">Issue number</label>
+      <input type="text" id="issue" placeholder="e.g. 2" value="2" inputmode="numeric">
+      <label for="pages">Page range</label>
+      <input type="text" id="pages" placeholder="e.g. 123-145" value="123-145">
+      <label for="doi">DOI or URL</label>
+      <input type="text" id="doi" placeholder="e.g. https://doi.org/10.1234/example" value="https://doi.org/10.1234/example">
+    </div>
+
+    <button onclick="generateAPA()">Generate APA citation</button>
+    <button class="secondary" onclick="copyCitation()">Copy citation</button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="citation-output" id="citationOut"></div>
+    <p class="hint" id="copyMsg">Paste this into your reference list. In a real paper, use a hanging indent and double spacing.</p>
+  </div>
+
+  <h2>How it works</h2>
+  <p>APA 7th edition references follow a fixed pattern: <strong>Author. (Year). <em>Title</em>. Source.</strong> Book and journal titles use sentence case (only the first word capitalised). Journal titles and volume numbers are italicised; the issue number is not. This generator formats what you type — it does <strong>not</strong> look up DOIs or URLs online, so double-check the author, year, and title against the source itself.</p>
+  <div class="formula">Book: Author, A. A. (Year). <em>Title in sentence case</em>. Publisher.<br>Website: Author, A. A. (Year, Month Day). <em>Title of page</em>. Site Name. URL<br>Journal: Author, A. A. (Year). Title of article. <em>Journal Title, Volume</em>(Issue), pages. https://doi.org/…</div>
+
+  <h2>Worked example</h2>
+  <p>Book by John Smith, published 2023, titled <em>The art of learning</em>, publisher Penguin Books:</p>
+  <p><strong>Smith, J. (2023). <em>The art of learning</em>. Penguin Books.</strong></p>
+  <p>Journal article by Jane Doe, 2022, “How students learn best”, <em>Journal of Education</em>, volume 45, issue 2, pages 123–145, DOI https://doi.org/10.1234/example:</p>
+  <p><strong>Doe, J. (2022). How students learn best. <em>Journal of Education, 45</em>(2), 123–145. https://doi.org/10.1234/example</strong></p>
+
+  <h2>Frequently asked questions</h2>
+  <p><strong>Why doesn't this look up my source from a DOI or URL?</strong><br>Automatic lookup needs a live database (Crossref or OpenAlex) and an internet connection. This tool is a static page with no server, so it formats exactly what you type. Always check the details against the source.</p>
+  <p><strong>What if there is no author?</strong><br>Start the reference with the title instead, and put the title in the author position: <em>Title in sentence case</em>. (Year). … For a website with no author, use the organisation that owns the site as the author.</p>
+  <p><strong>What if there is no date?</strong><br>Use “n.d.” (no date) in place of the year: Smith, J. (n.d.). <em>Title</em>. …</p>
+  <p><strong>How do I cite a source with 3 or more authors?</strong><br>In the reference list, list up to 20 authors, separated by commas, with “&amp;” before the last one. In the text, cite only the first author followed by “et al.”: (Smith et al., 2023).</p>
+  <p><strong>Do I italicise the article title?</strong><br>No. In APA, the article title is plain text in sentence case; the journal title and volume number are italicised. Book titles are italicised in full.</p>
+  <div class="note">For education only. This follows APA 7th edition as published by the American Psychological Association; always check your instructor's requirements.</div>
+</main>
+<footer><p><a href="index.html">Student Tools</a> — no sign-up, nothing you type is sent anywhere.</p></footer>
+<script src="tools.js"></script>
+<script>
+function showFields() {
+  var t = document.getElementById('sourceType').value;
+  document.getElementById('fields-book').classList.toggle('show', t === 'book');
+  document.getElementById('fields-website').classList.toggle('show', t === 'website');
+  document.getElementById('fields-journal').classList.toggle('show', t === 'journal');
+}
+function getFields() {
+  return {
+    author: document.getElementById('author').value,
+    author2: document.getElementById('author2').value,
+    year: document.getElementById('year').value,
+    title: document.getElementById('title').value,
+    publisher: document.getElementById('publisher').value,
+    date: document.getElementById('date').value,
+    site: document.getElementById('site').value,
+    url: document.getElementById('url').value,
+    journal: document.getElementById('journal').value,
+    volume: document.getElementById('volume').value,
+    issue: document.getElementById('issue').value,
+    pages: document.getElementById('pages').value,
+    doi: document.getElementById('doi').value
+  };
+}
+function generateAPA() {
+  var t = document.getElementById('sourceType').value;
+  var f = getFields();
+  var out = t === 'book' ? StudentTools.formatAPABook(f)
+    : t === 'website' ? StudentTools.formatAPAWebsite(f)
+    : StudentTools.formatAPAJournal(f);
+  document.getElementById('citationOut').innerHTML = out;
+  document.getElementById('result').classList.add('show');
+  document.getElementById('copyMsg').textContent = 'Paste this into your reference list. In a real paper, use a hanging indent and double spacing.';
+}
+function copyCitation() {
+  var el = document.getElementById('citationOut');
+  var text = el.innerText || el.textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      document.getElementById('copyMsg').textContent = 'Copied to clipboard.';
+    });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    document.getElementById('copyMsg').textContent = 'Copied to clipboard.';
+  }
+}
+showFields();
+generateAPA();
+</script>
+</body>
+</html>

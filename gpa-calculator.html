@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPA Calculator — Weighted &amp; Unweighted GPA on the 4.0 Scale (Free)</title>
+<meta name="description" content="Free GPA calculator for US students. Calculate weighted and unweighted GPA on the 4.0 scale with honors (+0.5) and AP (+1.0) bumps. Add as many courses as you need.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Student Tools</a>
+  <span>Free tools for US students — no sign-up needed</span>
+</header>
+<main>
+  <p class="back"><a href="index.html">← All tools</a></p>
+  <h1>GPA Calculator</h1>
+  <p class="lead">Work out your grade point average on the standard 4.0 scale — weighted or unweighted, for as many courses as you take.</p>
+
+  <div class="card">
+    <label for="scale">GPA type</label>
+    <select id="scale">
+      <option value="unweighted">Unweighted (plain 4.0 scale)</option>
+      <option value="weighted">Weighted (honors +0.5, AP/IB +1.0)</option>
+    </select>
+    <p class="hint">Weighted GPA adds a bump for harder classes: +0.5 for honors, +1.0 for AP or IB. A weighted GPA can go above 4.0.</p>
+
+    <div id="courses"></div>
+    <button class="secondary small" onclick="addCourse()">+ Add another course</button>
+    <button onclick="calcGPA()">Calculate GPA</button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="big"><span id="gpaOut">0.00</span> <small id="gpaType">unweighted GPA</small></div>
+    <div id="gpaDetail"></div>
+    <table id="breakdownTable" style="display:none">
+      <thead><tr><th>Course</th><th>Grade</th><th class="num">Credits</th><th class="num">Points</th></tr></thead>
+      <tbody id="breakdownBody"></tbody>
+    </table>
+  </div>
+
+  <h2>How it works</h2>
+  <p>Each letter grade is worth points on the 4.0 scale: <strong>A = 4, B = 3, C = 2, D = 1, F = 0</strong>. Plus and minus grades use the common scale: A− = 3.7, B+ = 3.3, B− = 2.7, C+ = 2.3, C− = 1.7, D+ = 1.3, D− = 0.7.</p>
+  <div class="formula">GPA = (grade points × credits, added up for every course) ÷ total credits</div>
+  <p>For a <strong>weighted</strong> GPA, add <strong>+0.5</strong> to the grade points of an honors course and <strong>+1.0</strong> for an AP or IB course before multiplying by credits. These are the most common weighted bumps used by US high schools; your school may use a different one, so check its handbook.</p>
+
+  <h2>Worked example</h2>
+  <p>Three courses, unweighted: an A in a 3-credit course, a B in a 4-credit course, and a C in a 3-credit course.</p>
+  <p>A: 4.0 × 3 = 12 points &nbsp;·&nbsp; B: 3.0 × 4 = 12 points &nbsp;·&nbsp; C: 2.0 × 3 = 6 points. Total = 30 points ÷ 10 credits = <strong>3.0 GPA</strong>.</p>
+  <p>If the A course were AP and the B course honors, the weighted total would be (5.0 × 3) + (3.5 × 4) + (2.0 × 3) = 15 + 14 + 6 = 35 points ÷ 10 credits = <strong>3.5 weighted GPA</strong>.</p>
+
+  <h2>Frequently asked questions</h2>
+  <p><strong>What is the difference between weighted and unweighted GPA?</strong><br>Unweighted GPA caps at 4.0 and treats every class the same. Weighted GPA rewards harder classes — honors and AP/IB courses earn extra points — so it can go above 4.0. Colleges often look at both.</p>
+  <p><strong>Do plus and minus grades count?</strong><br>At most US schools, yes — an A− is usually 3.7 and a B+ is 3.3. This calculator includes them. Some schools ignore plus/minus, so if yours does, pick the plain letter grade instead.</p>
+  <p><strong>What if my school uses a different scale?</strong><br>Some schools use a 5.0 weighted scale or a 100-point scale. This calculator uses the standard 4.0 scale with +0.5 honors / +1.0 AP bumps. Use the <a href="grade-percentage-converter.html">grade ↔ percentage converter</a> if your grades are percentages.</p>
+  <p><strong>Can my GPA be above 4.0?</strong><br>Only a weighted GPA can. With AP courses worth 5.0, a student with all AP A's can reach 5.0. An unweighted GPA never goes above 4.0.</p>
+  <p><strong>Does an F count toward my GPA?</strong><br>Yes — an F is worth 0 points, but its credits still count in the total, so it pulls your GPA down. Retaking a failed course may replace the grade, depending on your school's policy.</p>
+  <div class="note">For education only. Grading scales vary by school — always check your school's handbook for its exact scale.</div>
+</main>
+<footer><p><a href="index.html">Student Tools</a> — no sign-up, nothing you type is sent anywhere.</p></footer>
+<script src="tools.js"></script>
+<script>
+var GRADE_OPTIONS = ['A','A-','B+','B','B-','C+','C','C-','D+','D','D-','F'];
+var courseCount = 0;
+
+function gradeSelectHTML() {
+  return GRADE_OPTIONS.map(function (g) {
+    return '<option value="' + g + '">' + g + '</option>';
+  }).join('');
+}
+
+function addCourse(name, grade, credits, level) {
+  courseCount++;
+  var div = document.createElement('div');
+  div.className = 'course-row';
+  div.innerHTML =
+    '<div><label>Course name</label><input type="text" class="c-name" placeholder="e.g. Algebra" value="' + (name || '') + '"></div>' +
+    '<div><label>Grade</label><select class="c-grade">' + gradeSelectHTML() + '</select></div>' +
+    '<div><label>Credits</label><input type="number" class="c-credits" min="0" step="0.5" value="' + (credits !== undefined ? credits : 3) + '" inputmode="decimal"></div>' +
+    '<div><label>Level</label><select class="c-level"><option value="regular">Regular</option><option value="honors">Honors</option><option value="ap">AP / IB</option></select></div>' +
+    '<button type="button" class="remove" title="Remove course" onclick="this.parentElement.remove()">×</button>';
+  if (grade) div.querySelector('.c-grade').value = grade;
+  if (level) div.querySelector('.c-level').value = level;
+  document.getElementById('courses').appendChild(div);
+}
+
+function calcGPA() {
+  var weighted = document.getElementById('scale').value === 'weighted';
+  var rows = document.querySelectorAll('#courses .course-row');
+  var courses = [], breakdown = [];
+  rows.forEach(function (row) {
+    var name = row.querySelector('.c-name').value.trim() || 'Course';
+    var grade = row.querySelector('.c-grade').value;
+    var credits = parseFloat(row.querySelector('.c-credits').value) || 0;
+    var level = row.querySelector('.c-level').value;
+    var pts = StudentTools.gradePoints(grade);
+    var wpts = weighted ? StudentTools.weightedPoints(pts, level) : pts;
+    if (credits > 0 && pts !== null) {
+      courses.push({ points: pts, credits: credits, level: level });
+      breakdown.push({ name: name, grade: grade, credits: credits, points: wpts });
+    }
+  });
+  var res = StudentTools.calculateGPA(courses, weighted);
+  var box = document.getElementById('result');
+  if (!res) {
+    box.classList.add('show');
+    document.getElementById('gpaOut').textContent = '—';
+    document.getElementById('gpaType').textContent = '';
+    document.getElementById('gpaDetail').textContent = 'Add at least one course with credits above 0.';
+    document.getElementById('breakdownTable').style.display = 'none';
+    return;
+  }
+  document.getElementById('gpaOut').textContent = res.gpa.toFixed(2);
+  document.getElementById('gpaType').textContent = weighted ? 'weighted GPA' : 'unweighted GPA';
+  document.getElementById('gpaDetail').textContent =
+    res.totalPoints.toFixed(1) + ' total grade points ÷ ' + res.totalCredits + ' credits' +
+    (weighted ? ' (honors +0.5, AP/IB +1.0 applied)' : '');
+  var body = document.getElementById('breakdownBody');
+  body.innerHTML = '';
+  breakdown.forEach(function (b) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + b.name + '</td><td>' + b.grade + '</td><td class="num">' + b.credits + '</td><td class="num">' + (b.points * b.credits).toFixed(1) + '</td>';
+    body.appendChild(tr);
+  });
+  document.getElementById('breakdownTable').style.display = '';
+  box.classList.add('show');
+}
+
+addCourse('English', 'A', 3, 'regular');
+addCourse('Math', 'B', 4, 'regular');
+addCourse('Science', 'C', 3, 'regular');
+calcGPA();
+</script>
+</body>
+</html>

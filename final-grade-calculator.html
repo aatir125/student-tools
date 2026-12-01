@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Grade Calculator — What Do I Need on the Final? (Free)</title>
+<meta name="description" content="Free final grade calculator. Enter your current grade, how much the final exam is worth, and your target grade to find the exact score you need on the final.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Student Tools</a>
+  <span>Free tools for US students — no sign-up needed</span>
+</header>
+<main>
+  <p class="back"><a href="index.html">← All tools</a></p>
+  <h1>Final Grade Calculator</h1>
+  <p class="lead">“What do I need on the final?” Enter your current grade, the final's weight, and the grade you want — get the exact score you need.</p>
+
+  <div class="card">
+    <label for="current">Your current grade (%)</label>
+    <input type="number" id="current" min="0" max="100" step="0.1" value="85" inputmode="decimal">
+    <p class="hint">Your grade in the class right now, before the final — check your gradebook.</p>
+    <label for="weight">Final exam weight (%)</label>
+    <input type="number" id="weight" min="1" max="100" step="1" value="30" inputmode="decimal">
+    <p class="hint">How much of your final grade the exam is worth — usually in the syllabus (common: 20–30%).</p>
+    <label for="target">Target final grade (%)</label>
+    <input type="number" id="target" min="0" max="100" step="0.1" value="90" inputmode="decimal">
+    <p class="hint">The grade you want to finish with — for example 90 for an A.</p>
+    <button onclick="calcFinal()">What do I need on the final?</button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="big"><span id="needOut">0%</span></div>
+    <div id="needDetail"></div>
+  </div>
+
+  <h2>How it works</h2>
+  <p>Your final grade is a weighted average: your current grade counts for everything except the final, and the final counts for its weight. Working backwards gives the score you need:</p>
+  <div class="formula">Needed on final = (target grade − (1 − final weight) × current grade) ÷ final weight</div>
+  <p>For example, with a current grade of 85%, a final worth 30%, and a target of 90%: needed = (90 − 0.70 × 85) ÷ 0.30 = (90 − 59.5) ÷ 0.30 = <strong>101.67%</strong> — more than 100%, so an A is out of reach on the final alone.</p>
+
+  <h2>Worked example</h2>
+  <p>Current grade <strong>85%</strong>, final worth <strong>30%</strong>, target <strong>80%</strong> (a B).</p>
+  <p>Needed = (80 − 0.70 × 85) ÷ 0.30 = (80 − 59.5) ÷ 0.30 = 20.5 ÷ 0.30 = <strong>68.33%</strong>. You need at least 68.33% on the final to finish with an 80%.</p>
+  <p>Now the same numbers with a target of 90% (an A): needed = (90 − 59.5) ÷ 0.30 = <strong>101.67%</strong>. That is impossible — no score on the final can get you to 90%, so the best you can do is aim for the highest final score possible and check whether extra credit is available.</p>
+
+  <h2>Frequently asked questions</h2>
+  <p><strong>What does “needed: over 100%” mean?</strong><br>It means the target is mathematically impossible, even with a perfect final. Your current grade is too low for that target given the final's weight. Lower the target or ask about extra credit.</p>
+  <p><strong>What if the result is negative?</strong><br>That means you have already secured your target grade — even a 0% on the final would leave you above it. You still need to take the final, of course.</p>
+  <p><strong>Where do I find the final exam weight?</strong><br>In the course syllabus, under the grading breakdown — for example “Final exam: 30%”. If the syllabus lists points instead of percentages, divide the final's points by the course total points.</p>
+  <p><strong>What if my class uses a curve?</strong><br>This calculator assumes no curve. If your teacher curves the final or the course grade, the real score you need may be lower — ask your teacher how the curve works.</p>
+  <p><strong>Can I use this for a midterm or a project?</strong><br>Yes — the same formula works for any graded item. Just use that item's weight and your current grade before it.</p>
+  <div class="note">For education only. Check your syllabus for the exact final exam weight and your school's grading scale.</div>
+</main>
+<footer><p><a href="index.html">Student Tools</a> — no sign-up, nothing you type is sent anywhere.</p></footer>
+<script src="tools.js"></script>
+<script>
+function calcFinal() {
+  var current = parseFloat(document.getElementById('current').value);
+  var weight = parseFloat(document.getElementById('weight').value);
+  var target = parseFloat(document.getElementById('target').value);
+  var res = StudentTools.finalGradeNeeded(target, current, weight);
+  var box = document.getElementById('result');
+  box.classList.add('show');
+  box.classList.remove('warn');
+  if (!res) {
+    document.getElementById('needOut').textContent = '—';
+    document.getElementById('needDetail').textContent = 'Enter a current grade (0–100), a target (0–100), and a final weight between 1% and 100%.';
+    return;
+  }
+  if (res.alreadyAchieved) {
+    document.getElementById('needOut').textContent = '0% or less';
+    document.getElementById('needDetail').textContent = 'You have already secured your target of ' + target + '%. Even a 0% on the final leaves you above it — but still take the final!';
+  } else if (!res.possible) {
+    box.classList.add('warn');
+    document.getElementById('needOut').textContent = res.needed.toFixed(2) + '%';
+    document.getElementById('needDetail').textContent = 'That is over 100%, so a ' + target + '% is impossible on this final alone. Even a perfect 100% on the final would leave you at ' + ((1 - weight / 100) * current + weight).toFixed(2) + '%. Ask about extra credit or aim for the next grade down.';
+  } else {
+    document.getElementById('needOut').textContent = res.needed.toFixed(2) + '%';
+    document.getElementById('needDetail').textContent = 'You need at least ' + res.needed.toFixed(2) + '% on the final (worth ' + weight + '%) to finish with ' + target + '%, from a current grade of ' + current + '%.';
+  }
+}
+calcFinal();
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MLA Citation Generator — MLA 9th Edition (Free)</title>
+<meta name="description" content="Free MLA citation generator (9th edition). Build correctly formatted MLA Works Cited entries for books, websites, and journal articles from your own typed details. No sign-up, no lookup.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Student Tools</a>
+  <span>Free tools for US students — no sign-up needed</span>
+</header>
+<main>
+  <p class="back"><a href="index.html">← All tools</a></p>
+  <h1>MLA Citation Generator</h1>
+  <p class="lead">Build an MLA 9th edition Works Cited entry from details you type in. Pick a source type, fill in the fields, and copy the result into your paper.</p>
+
+  <div class="card">
+    <label for="sourceType">Source type</label>
+    <select id="sourceType" onchange="showFields()">
+      <option value="book">Book</option>
+      <option value="website">Website / web page</option>
+      <option value="journal">Journal article</option>
+    </select>
+
+    <label for="author">Author (first author)</label>
+    <input type="text" id="author" placeholder="e.g. Smith, John or John Smith" value="John Smith">
+    <label for="author2">Second author (optional)</label>
+    <input type="text" id="author2" placeholder="e.g. Jane Doe">
+    <label for="year">Year published</label>
+    <input type="text" id="year" placeholder="e.g. 2023" value="2023" inputmode="numeric">
+    <label for="title">Title</label>
+    <input type="text" id="title" placeholder="Title of the book, article, or page" value="The art of learning">
+
+    <div class="field-group show" id="fields-book">
+      <label for="publisher">Publisher</label>
+      <input type="text" id="publisher" placeholder="e.g. Penguin Books" value="Penguin Books">
+    </div>
+
+    <div class="field-group" id="fields-website">
+      <label for="date">Date published</label>
+      <input type="date" id="date" value="2024-03-05">
+      <label for="site">Website name</label>
+      <input type="text" id="site" placeholder="e.g. Study Hub" value="Study Hub">
+      <label for="url">URL</label>
+      <input type="url" id="url" placeholder="https://example.com/page" value="https://example.com/study-tips">
+    </div>
+
+    <div class="field-group" id="fields-journal">
+      <label for="journal">Journal title</label>
+      <input type="text" id="journal" placeholder="e.g. Journal of Education" value="Journal of Education">
+      <label for="volume">Volume</label>
+      <input type="text" id="volume" placeholder="e.g. 45" value="45" inputmode="numeric">
+      <label for="issue">Issue number</label>
+      <input type="text" id="issue" placeholder="e.g. 2" value="2" inputmode="numeric">
+      <label for="pages">Page range</label>
+      <input type="text" id="pages" placeholder="e.g. 123-145" value="123-145">
+      <label for="doi">DOI or URL</label>
+      <input type="text" id="doi" placeholder="e.g. https://doi.org/10.1234/example" value="https://doi.org/10.1234/example">
+    </div>
+
+    <button onclick="generateMLA()">Generate MLA citation</button>
+    <button class="secondary" onclick="copyCitation()">Copy citation</button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="citation-output" id="citationOut"></div>
+    <p class="hint" id="copyMsg">Paste this into your Works Cited list. In a real paper, use a hanging indent and double spacing.</p>
+  </div>
+
+  <h2>How it works</h2>
+  <p>MLA 9th edition entries list the same core elements in the same order: <strong>Author. “Title of Source.” <em>Title of Container</em>, Other Contributors, Version, Number, Publisher, Publication Date, Location.</strong> Book titles are italicised and in title case; article and page titles go in quotation marks. For websites, MLA 9th edition drops the “http://” or “https://” from the URL. This generator formats what you type — it does <strong>not</strong> look up DOIs or URLs online, so double-check the author, year, and title against the source itself.</p>
+  <div class="formula">Book: Author Last, First. <em>Title in Title Case</em>. Publisher, Year.<br>Website: Author Last, First. “Title of Page.” <em>Website Name</em>, Day Month Year, URL (without https://).<br>Journal: Author Last, First. “Title of Article.” <em>Journal Title</em>, vol. #, no. #, Year, pp. pages. DOI or URL.</div>
+
+  <h2>Worked example</h2>
+  <p>Book by John Smith, published 2023, titled <em>The Art of Learning</em>, publisher Penguin Books:</p>
+  <p><strong>Smith, John. <em>The Art of Learning</em>. Penguin Books, 2023.</strong></p>
+  <p>Web page by Alex Lee, published 5 March 2024, “Ten Study Tips”, on <em>Study Hub</em>:</p>
+  <p><strong>Lee, Alex. “Ten Study Tips.” <em>Study Hub</em>, 5 Mar. 2024, example.com/study-tips.</strong></p>
+
+  <h2>Frequently asked questions</h2>
+  <p><strong>Why doesn't this look up my source from a DOI or URL?</strong><br>Automatic lookup needs a live database and an internet connection. This tool is a static page with no server, so it formats exactly what you type. Always check the details against the source.</p>
+  <p><strong>What if there is no author?</strong><br>Start the entry with the title instead: <em>Title in Title Case</em>. Publisher, Year. For a website with no author, start with the page title in quotation marks.</p>
+  <p><strong>What if there is no publication date?</strong><br>Leave the date out for a book. For a website, give the date you accessed it instead, e.g. “Accessed 1 Dec. 2026.”</p>
+  <p><strong>How do I cite a source with 3 or more authors?</strong><br>List the first author followed by “et al.”: Smith, John, et al. In the text, cite (Smith et al. 45).</p>
+  <p><strong>Do I include the “https://” in the URL?</strong><br>No — MLA 9th edition omits the protocol, so the URL starts with the domain: example.com/page. This generator strips it for you.</p>
+  <div class="note">For education only. This follows MLA 9th edition as published by the Modern Language Association; always check your instructor's requirements.</div>
+</main>
+<footer><p><a href="index.html">Student Tools</a> — no sign-up, nothing you type is sent anywhere.</p></footer>
+<script src="tools.js"></script>
+<script>
+function showFields() {
+  var t = document.getElementById('sourceType').value;
+  document.getElementById('fields-book').classList.toggle('show', t === 'book');
+  document.getElementById('fields-website').classList.toggle('show', t === 'website');
+  document.getElementById('fields-journal').classList.toggle('show', t === 'journal');
+}
+function getFields() {
+  return {
+    author: document.getElementById('author').value,
+    author2: document.getElementById('author2').value,
+    year: document.getElementById('year').value,
+    title: document.getElementById('title').value,
+    publisher: document.getElementById('publisher').value,
+    date: document.getElementById('date').value,
+    site: document.getElementById('site').value,
+    url: document.getElementById('url').value,
+    journal: document.getElementById('journal').value,
+    volume: document.getElementById('volume').value,
+    issue: document.getElementById('issue').value,
+    pages: document.getElementById('pages').value,
+    doi: document.getElementById('doi').value
+  };
+}
+function generateMLA() {
+  var t = document.getElementById('sourceType').value;
+  var f = getFields();
+  var out = t === 'book' ? StudentTools.formatMLABook(f)
+    : t === 'website' ? StudentTools.formatMLAWebsite(f)
+    : StudentTools.formatMLAJournal(f);
+  document.getElementById('citationOut').innerHTML = out;
+  document.getElementById('result').classList.add('show');
+  document.getElementById('copyMsg').textContent = 'Paste this into your Works Cited list. In a real paper, use a hanging indent and double spacing.';
+}
+function copyCitation() {
+  var el = document.getElementById('citationOut');
+  var text = el.innerText || el.textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      document.getElementById('copyMsg').textContent = 'Copied to clipboard.';
+    });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    document.getElementById('copyMsg').textContent = 'Copied to clipboard.';
+  }
+}
+showFields();
+generateMLA();
+</script>
+</body>
+</html>

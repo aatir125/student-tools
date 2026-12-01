@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade to Percentage Converter — GPA ↔ % (Free)</title>
+<meta name="description" content="Free GPA to percentage converter. Convert a GPA (4.0 scale) to a percentage and a percentage to a GPA, with the common US letter-grade scale table.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Student Tools</a>
+  <span>Free tools for US students — no sign-up needed</span>
+</header>
+<main>
+  <p class="back"><a href="index.html">← All tools</a></p>
+  <h1>Grade ↔ Percentage Converter</h1>
+  <p class="lead">Convert a GPA to a percentage, or a percentage to a GPA — plus the common US letter-grade scale so you can see where a score falls.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">GPA → Percentage</h2>
+    <label for="gpaIn">GPA (0–4.0 scale)</label>
+    <input type="number" id="gpaIn" min="0" max="4" step="0.01" value="3.0" inputmode="decimal">
+    <button onclick="calcGpaToPct()">Convert GPA to percentage</button>
+  </div>
+
+  <div class="result" id="result1">
+    <div class="big"><span id="pctOut">0%</span></div>
+    <div id="pctDetail"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Percentage → GPA</h2>
+    <label for="pctIn">Percentage (0–100%)</label>
+    <input type="number" id="pctIn" min="0" max="100" step="0.1" value="85" inputmode="decimal">
+    <button onclick="calcPctToGpa()">Convert percentage to GPA</button>
+  </div>
+
+  <div class="result" id="result2">
+    <div class="big"><span id="gpaOut">0.00</span> <small>GPA</small></div>
+    <div id="gpaDetail"></div>
+  </div>
+
+  <h2>How it works</h2>
+  <p>This converter uses the <strong>simple linear method</strong>, the most common quick conversion: a 4.0 GPA equals 100%, and every GPA point is worth 25 percentage points.</p>
+  <div class="formula">Percentage = GPA ÷ 4.0 × 100 &nbsp;&nbsp;·&nbsp;&nbsp; GPA = Percentage ÷ 100 × 4.0</div>
+  <p>So a 3.0 GPA converts to 75%, and 85% converts to a 3.40 GPA. This is a handy estimate, but it is <strong>not</strong> how every school converts grades — many schools use a fixed scale table instead (below), where 85% is a B worth 3.0, not 3.40. If your school publishes its own conversion table, use that one.</p>
+
+  <h2>Common US letter-grade scale</h2>
+  <p>This is the most widely used US percentage-to-letter scale. Schools vary — some use 90–100 for an A, others 93–100 — so check your school's handbook.</p>
+  <table>
+    <thead><tr><th>Percentage</th><th>Letter grade</th><th class="num">Grade points (4.0)</th></tr></thead>
+    <tbody>
+      <tr><td>93–100%</td><td>A</td><td class="num">4.0</td></tr>
+      <tr><td>90–92%</td><td>A−</td><td class="num">3.7</td></tr>
+      <tr><td>87–89%</td><td>B+</td><td class="num">3.3</td></tr>
+      <tr><td>83–86%</td><td>B</td><td class="num">3.0</td></tr>
+      <tr><td>80–82%</td><td>B−</td><td class="num">2.7</td></tr>
+      <tr><td>77–79%</td><td>C+</td><td class="num">2.3</td></tr>
+      <tr><td>73–76%</td><td>C</td><td class="num">2.0</td></tr>
+      <tr><td>70–72%</td><td>C−</td><td class="num">1.7</td></tr>
+      <tr><td>67–69%</td><td>D+</td><td class="num">1.3</td></tr>
+      <tr><td>63–66%</td><td>D</td><td class="num">1.0</td></tr>
+      <tr><td>60–62%</td><td>D−</td><td class="num">0.7</td></tr>
+      <tr><td>Below 60%</td><td>F</td><td class="num">0.0</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Worked example</h2>
+  <p><strong>GPA → percentage:</strong> a 3.0 GPA = 3.0 ÷ 4.0 × 100 = <strong>75%</strong>. On the scale table above, 75% is a C — but remember, the linear method and the scale table disagree: a 3.0 GPA means “straight B average”, and a B on the table is 83–86%. That gap is exactly why schools publish their own tables instead of using the simple formula.</p>
+  <p><strong>Percentage → GPA:</strong> 85% = 85 ÷ 100 × 4.0 = <strong>3.40 GPA</strong> by the linear method. On the scale table, 85% is a B, worth 3.0 grade points. Use the table value (3.0) when your school asks for grade points, and the linear value (3.40) only as a rough estimate.</p>
+
+  <h2>Frequently asked questions</h2>
+  <p><strong>Why do the two methods give different answers?</strong><br>The linear formula treats the scale as a straight line (75% = 3.0). Real school scales are not linear: a B (3.0) usually starts around 83%, not 75%. The table is the more accurate method for US schools; the formula is a quick estimate.</p>
+  <p><strong>What GPA is 90%?</strong><br>By the linear formula, 3.60. On the common scale table, 90% is an A− worth 3.7 grade points.</p>
+  <p><strong>What percentage is a 4.0 GPA?</strong><br>100% by the linear formula. On the scale table, a 4.0 means all A's, which usually starts at 93%.</p>
+  <p><strong>Can a GPA be above 4.0?</strong><br>Yes, a weighted GPA can — honors and AP courses add +0.5 and +1.0. This converter uses the unweighted 4.0 scale only; convert a weighted GPA above 4.0 by dividing by your school's maximum instead of 4.0.</p>
+  <p><strong>Which conversion should I use for a college application?</strong><br>Neither, usually — colleges convert your transcript themselves using your school's own scale. Send your official transcript and let them do it; do not self-convert on an application unless the form asks you to.</p>
+  <div class="note">For education only. Grading scales vary by school — always check your school's handbook for its exact scale.</div>
+</main>
+<footer><p><a href="index.html">Student Tools</a> — no sign-up, nothing you type is sent anywhere.</p></footer>
+<script src="tools.js"></script>
+<script>
+function calcGpaToPct() {
+  var g = parseFloat(document.getElementById('gpaIn').value);
+  var pct = StudentTools.gpaToPercent(g);
+  var box = document.getElementById('result1');
+  box.classList.add('show');
+  if (pct === null) {
+    document.getElementById('pctOut').textContent = '—';
+    document.getElementById('pctDetail').textContent = 'Enter a GPA between 0 and 4.0.';
+    return;
+  }
+  document.getElementById('pctOut').textContent = pct.toFixed(1) + '%';
+  document.getElementById('pctDetail').textContent = g.toFixed(2) + ' GPA ÷ 4.0 × 100 = ' + pct.toFixed(1) + '% (simple linear method). On the scale table, ' + pct.toFixed(1) + '% is a ' + StudentTools.letterFromPercent(pct) + '.';
+}
+function calcPctToGpa() {
+  var p = parseFloat(document.getElementById('pctIn').value);
+  var gpa = StudentTools.percentToGpa(p);
+  var box = document.getElementById('result2');
+  box.classList.add('show');
+  if (gpa === null) {
+    document.getElementById('gpaOut').textContent = '—';
+    document.getElementById('gpaDetail').textContent = 'Enter a percentage between 0 and 100.';
+    return;
+  }
+  var letter = StudentTools.letterFromPercent(p);
+  document.getElementById('gpaOut').textContent = gpa.toFixed(2);
+  document.getElementById('gpaDetail').textContent = p + '% ÷ 100 × 4.0 = ' + gpa.toFixed(2) + ' GPA (simple linear method). On the scale table, ' + p + '% is a ' + letter + ' worth ' + StudentTools.gradePoints(letter) + ' grade points.';
+}
+calcGpaToPct();
+calcPctToGpa();
+</script>
+</body>
+</html>
